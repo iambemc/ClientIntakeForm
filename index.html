@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanista QR Solutions - Client Intake Form</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .form-container.hidden, .form-step.hidden {
+            display: none;
+        }
+        .progress-bar-fill {
+            transition: width 0.5s ease-in-out;
+        }
+        .form-step {
+            transition: opacity 0.3s ease-in-out;
+        }
+        .focus\:ring-yellow-400:focus {
+            --tw-ring-color: #FACC15;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8">
+    <div class="w-full max-w-3xl mx-auto">
+        <div id="form-container" class="bg-slate-800 text-white rounded-2xl shadow-lg p-6 sm:p-10">
+            <header class="text-center mb-8">
+                <h1 class="text-2xl sm:text-3xl font-bold text-white">Scanista QR Solutions</h1>
+                <p class="text-gray-400 mt-2">New Client Intake Form</p>
+            </header>
+
+            <!-- Initial Step: Reason for Contact -->
+            <div id="initial-step">
+                <h2 class="text-xl font-semibold text-white mb-6">How can we help you today?</h2>
+                <div class="grid grid-cols-1 gap-4">
+                    <label class="flex items-center p-4 bg-slate-700 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-600 has-[:checked]:bg-yellow-400/20 has-[:checked]:border-yellow-400">
+                        <input type="radio" name="contact_reason" value="services" class="h-4 w-4 text-yellow-400 bg-gray-700 border-gray-600 focus:ring-yellow-400" required>
+                        <span class="ml-3 text-sm font-medium text-gray-200">I need services for my business</span>
+                    </label>
+                    <label class="flex items-center p-4 bg-slate-700 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-600 has-[:checked]:bg-yellow-400/20 has-[:checked]:border-yellow-400">
+                        <input type="radio" name="contact_reason" value="collaboration" class="h-4 w-4 text-yellow-400 bg-gray-700 border-gray-600 focus:ring-yellow-400" required>
+                        <span class="ml-3 text-sm font-medium text-gray-200">I want to collaborate on a project</span>
+                    </label>
+                </div>
+                <p id="initial-error" class="text-red-400 text-sm mt-2 hidden">Please select an option to continue.</p>
+                <div class="mt-10 flex justify-end">
+                    <button type="button" id="initial-continue-btn" class="bg-yellow-400 text-gray-900 font-bold py-2 px-6 rounded-lg hover:bg-yellow-500 transition-colors duration-300">
+                        Continue
+                    </button>
+                </div>
+            </div>
+
+            <!-- Services Form -->
+            <div id="services-form-wrapper" class="form-container hidden">
+                <form action="https://api.web3forms.com/submit" method="POST">
+                    <input type="hidden" name="access_key" value="79972e18-43b0-4b8c-a521-f9313c974f80">
+                    <input type="hidden" name="subject" value="New Service Inquiry - Scanista QR Solutions">
+                    <input type="hidden" name="from_name" value="Scanista Intake Form">
+                    <input type="hidden" name="inquiry_type" value="Services">
+
+                    <!-- Progress Bar for Services -->
+                    <div class="mb-8">
+                        <div class="relative pt-1">
+                            <div class="flex mb-2 items-center justify-between">
+                                <span class="progress-text text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-yellow-900 bg-yellow-400">Step 1 of 4</span>
+                            </div>
+                            <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-slate-700">
+                                <div class="progress-bar-fill shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-yellow-400 rounded" style="width:25%"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-step">
+                        <h2 class="text-xl font-semibold text-white mb-6">Contact Information</h2>
+                        <!-- Contact fields... -->
+                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="s-first_name" class="block text-sm font-medium text-gray-300 mb-1">First Name</label>
+                                <input type="text" name="first_name" id="s-first_name" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                            <div>
+                                <label for="s-last_name" class="block text-sm font-medium text-gray-300 mb-1">Last Name</label>
+                                <input type="text" name="last_name" id="s-last_name" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                             <div>
+                                <label for="s-email" class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
+                                <input type="email" name="email" id="s-email" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                            <div>
+                                <label for="s-phone" class="block text-sm font-medium text-gray-300 mb-1">Phone Number</label>
+                                <input type="tel" name="phone" id="s-phone" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-step hidden">
+                        <h2 class="text-xl font-semibold text-white mb-6">Business Details</h2>
+                        <!-- Business fields... -->
+                         <div class="grid grid-cols-1 gap-6">
+                            <div>
+                                <label for="s-business_name" class="block text-sm font-medium text-gray-300 mb-1">Business Name</label>
+                                <input type="text" name="business_name" id="s-business_name" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                            <div>
+                                <label for="s-business_type" class="block text-sm font-medium text-gray-300 mb-1">Business Type / Industry</label>
+                                <input type="text" name="business_type" id="s-business_type" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                            <div>
+                                <label for="s-website" class="block text-sm font-medium text-gray-300 mb-1">Website (Optional)</label>
+                                <input type="url" name="website" id="s-website" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" placeholder="https://example.com">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-step hidden">
+                        <h2 class="text-xl font-semibold text-white mb-6">Which services are you interested in?</h2>
+                        <!-- Service checkboxes... -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <label class="flex items-center p-4 bg-slate-700 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-600 has-[:checked]:bg-yellow-400/20 has-[:checked]:border-yellow-400">
+                                <input type="checkbox" name="services[]" value="AI-Powered Content Strategy" class="h-4 w-4 text-yellow-400 bg-gray-700 border-gray-600 rounded focus:ring-yellow-400">
+                                <span class="ml-3 text-sm font-medium text-gray-200">AI-Powered Content Strategy</span>
+                            </label>
+                             <label class="flex items-center p-4 bg-slate-700 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-600 has-[:checked]:bg-yellow-400/20 has-[:checked]:border-yellow-400">
+                                <input type="checkbox" name="services[]" value="Custom Automation Funnels" class="h-4 w-4 text-yellow-400 bg-gray-700 border-gray-600 rounded focus:ring-yellow-400">
+                                <span class="ml-3 text-sm font-medium text-gray-200">Custom Automation Funnels</span>
+                            </label>
+                             <label class="flex items-center p-4 bg-slate-700 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-600 has-[:checked]:bg-yellow-400/20 has-[:checked]:border-yellow-400">
+                                <input type="checkbox" name="services[]" value="Custom Branded QR Codes" class="h-4 w-4 text-yellow-400 bg-gray-700 border-gray-600 rounded focus:ring-yellow-400">
+                                <span class="ml-3 text-sm font-medium text-gray-200">Custom Branded QR Codes</span>
+                            </label>
+                             <label class="flex items-center p-4 bg-slate-700 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-600 has-[:checked]:bg-yellow-400/20 has-[:checked]:border-yellow-400">
+                                <input type="checkbox" name="services[]" value="Interactive Micro-Websites" class="h-4 w-4 text-yellow-400 bg-gray-700 border-gray-600 rounded focus:ring-yellow-400">
+                                <span class="ml-3 text-sm font-medium text-gray-200">Interactive Micro-Websites</span>
+                            </label>
+                            <label class="flex items-center p-4 bg-slate-700 border border-slate-600 rounded-lg cursor-pointer hover:bg-slate-600 has-[:checked]:bg-yellow-400/20 has-[:checked]:border-yellow-400">
+                                <input type="checkbox" id="s-other-service-checkbox" name="services[]" value="Other" class="h-4 w-4 text-yellow-400 bg-gray-700 border-gray-600 rounded focus:ring-yellow-400">
+                                <span class="ml-3 text-sm font-medium text-gray-200">Other (Please specify)</span>
+                            </label>
+                        </div>
+                        <div id="s-other-service-details" class="mt-4 hidden">
+                             <label for="s-other_service_text" class="block text-sm font-medium text-gray-300 mb-1">Please specify the service you need:</label>
+                             <input type="text" name="other_service_text" id="s-other_service_text" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white">
+                        </div>
+                        <p class="service-error text-red-400 text-sm mt-2 hidden">Please select at least one service.</p>
+                    </div>
+                    <div class="form-step hidden">
+                        <h2 class="text-xl font-semibold text-white mb-6">Review Your Information</h2>
+                        <div class="review-summary space-y-4 bg-slate-700 p-6 rounded-lg"></div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                    <div class="mt-10 flex justify-between">
+                        <button type="button" class="prev-btn bg-slate-600 text-gray-200 font-bold py-2 px-6 rounded-lg hover:bg-slate-500 transition-colors duration-300" disabled>Back</button>
+                        <button type="button" class="next-btn bg-yellow-400 text-gray-900 font-bold py-2 px-6 rounded-lg hover:bg-yellow-500 transition-colors duration-300">Next</button>
+                        <button type="submit" class="submit-btn bg-green-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-600 transition-colors duration-300 hidden">Submit</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Collaboration Form -->
+            <div id="collaboration-form-wrapper" class="form-container hidden">
+                <form action="https://api.web3forms.com/submit" method="POST">
+                     <input type="hidden" name="access_key" value="79972e18-43b0-4b8c-a521-f9313c974f80">
+                     <input type="hidden" name="subject" value="New Collaboration Inquiry - Scanista QR Solutions">
+                     <input type="hidden" name="from_name" value="Scanista Intake Form">
+                     <input type="hidden" name="inquiry_type" value="Collaboration">
+
+                    <!-- Progress Bar for Collaboration -->
+                    <div class="mb-8">
+                         <div class="relative pt-1">
+                            <div class="flex mb-2 items-center justify-between">
+                                <span class="progress-text text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full text-yellow-900 bg-yellow-400">Step 1 of 3</span>
+                            </div>
+                            <div class="overflow-hidden h-2 mb-4 text-xs flex rounded bg-slate-700">
+                                <div class="progress-bar-fill shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center bg-yellow-400 rounded" style="width:33.33%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-step">
+                        <h2 class="text-xl font-semibold text-white mb-6">Contact Information</h2>
+                        <!-- Contact fields... -->
+                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="c-first_name" class="block text-sm font-medium text-gray-300 mb-1">First Name</label>
+                                <input type="text" name="first_name" id="c-first_name" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                            <div>
+                                <label for="c-last_name" class="block text-sm font-medium text-gray-300 mb-1">Last Name</label>
+                                <input type="text" name="last_name" id="c-last_name" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                             <div>
+                                <label for="c-email" class="block text-sm font-medium text-gray-300 mb-1">Email Address</label>
+                                <input type="email" name="email" id="c-email" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                            <div>
+                                <label for="c-phone" class="block text-sm font-medium text-gray-300 mb-1">Phone Number</label>
+                                <input type="tel" name="phone" id="c-phone" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-step hidden">
+                        <h2 class="text-xl font-semibold text-white mb-6">Collaboration Details</h2>
+                        <!-- Collaboration fields... -->
+                        <div class="grid grid-cols-1 gap-6">
+                            <div>
+                                <label for="c-collaboration_role" class="block text-sm font-medium text-gray-300 mb-1">Your Role / Company</label>
+                                <input type="text" name="collaboration_role" id="c-collaboration_role" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required>
+                            </div>
+                            <div>
+                                <label for="c-collaboration_website" class="block text-sm font-medium text-gray-300 mb-1">Portfolio / Website (Optional)</label>
+                                <input type="url" name="collaboration_website" id="c-collaboration_website" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" placeholder="https://example.com">
+                            </div>
+                            <div class="md:col-span-2">
+                                <label for="c-collaboration_description" class="block text-sm font-medium text-gray-300 mb-1">Tell us about the project</label>
+                                <textarea name="collaboration_description" id="c-collaboration_description" rows="4" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded-lg focus:outline-none focus:ring-2 focus:ring-yellow-400 text-white" required></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-step hidden">
+                        <h2 class="text-xl font-semibold text-white mb-6">Review Your Information</h2>
+                        <div class="review-summary space-y-4 bg-slate-700 p-6 rounded-lg"></div>
+                    </div>
+
+                    <!-- Navigation Buttons -->
+                     <div class="mt-10 flex justify-between">
+                        <button type="button" class="prev-btn bg-slate-600 text-gray-200 font-bold py-2 px-6 rounded-lg hover:bg-slate-500 transition-colors duration-300" disabled>Back</button>
+                        <button type="button" class="next-btn bg-yellow-400 text-gray-900 font-bold py-2 px-6 rounded-lg hover:bg-yellow-500 transition-colors duration-300">Next</button>
+                        <button type="submit" class="submit-btn bg-green-500 text-white font-bold py-2 px-6 rounded-lg hover:bg-green-600 transition-colors duration-300 hidden">Submit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const initialStep = document.getElementById('initial-step');
+        const initialContinueBtn = document.getElementById('initial-continue-btn');
+        const initialError = document.getElementById('initial-error');
+        const servicesFormWrapper = document.getElementById('services-form-wrapper');
+        const collaborationFormWrapper = document.getElementById('collaboration-form-wrapper');
+
+        // --- Multi-Step Form Class ---
+        class MultiStepForm {
+            constructor(formWrapper) {
+                this.wrapper = formWrapper;
+                this.form = formWrapper.querySelector('form');
+                this.steps = Array.from(this.form.querySelectorAll('.form-step'));
+                this.prevBtn = this.form.querySelector('.prev-btn');
+                this.nextBtn = this.form.querySelector('.next-btn');
+                this.submitBtn = this.form.querySelector('.submit-btn');
+                this.progressBarFill = this.form.querySelector('.progress-bar-fill');
+                this.progressText = this.form.querySelector('.progress-text');
+                this.currentStep = 0;
+
+                this.init();
+            }
+
+            init() {
+                this.nextBtn.addEventListener('click', () => this.next());
+                this.prevBtn.addEventListener('click', () => this.prev());
+                this.form.addEventListener('submit', (e) => {
+                    if (!this.validateStep()) {
+                        e.preventDefault();
+                    }
+                });
+                
+                const otherCheckbox = this.form.querySelector('#s-other-service-checkbox');
+                if(otherCheckbox) {
+                    otherCheckbox.addEventListener('change', () => {
+                        this.form.querySelector('#s-other-service-details').classList.toggle('hidden', !otherCheckbox.checked);
+                        this.form.querySelector('#s-other_service_text').toggleAttribute('required', otherCheckbox.checked);
+                    });
+                }
+
+                this.showStep(0);
+            }
+
+            showStep(stepIndex) {
+                this.steps.forEach((step, index) => {
+                    step.classList.toggle('hidden', index !== stepIndex);
+                });
+                this.currentStep = stepIndex;
+                this.updateUI();
+            }
+
+            next() {
+                if (this.validateStep()) {
+                    if (this.currentStep < this.steps.length - 1) {
+                        if(this.currentStep === this.steps.length - 2) { // Penultimate step
+                            this.populateReview();
+                        }
+                        this.showStep(this.currentStep + 1);
+                    }
+                }
+            }
+
+            prev() {
+                if (this.currentStep > 0) {
+                    this.showStep(this.currentStep - 1);
+                }
+            }
+
+            updateUI() {
+                this.progressText.textContent = `Step ${this.currentStep + 1} of ${this.steps.length}`;
+                const progressPercentage = (this.currentStep / (this.steps.length - 1)) * 100;
+                this.progressBarFill.style.width = `${progressPercentage}%`;
+
+                this.prevBtn.disabled = this.currentStep === 0;
+                this.nextBtn.classList.toggle('hidden', this.currentStep === this.steps.length - 1);
+                this.submitBtn.classList.toggle('hidden', this.currentStep !== this.steps.length - 1);
+            }
+
+            validateStep() {
+                const currentStepElement = this.steps[this.currentStep];
+                const inputs = currentStepElement.querySelectorAll('input[required], textarea[required]');
+                let isValid = true;
+                
+                currentStepElement.querySelectorAll('.border-red-400').forEach(el => el.classList.remove('border-red-400'));
+                currentStepElement.querySelectorAll('.text-red-400').forEach(msg => msg.classList.add('hidden'));
+
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        isValid = false;
+                        input.classList.add('border-red-400');
+                    }
+                });
+
+                if (currentStepElement.querySelector('input[name="services[]"]')) {
+                    if (currentStepElement.querySelectorAll('input[name="services[]"]:checked').length === 0) {
+                        isValid = false;
+                        currentStepElement.querySelector('.service-error').classList.remove('hidden');
+                    }
+                }
+
+                return isValid;
+            }
+            
+            populateReview() {
+                const formData = new FormData(this.form);
+                const summaryContainer = this.form.querySelector('.review-summary');
+                summaryContainer.innerHTML = '';
+                
+                const fieldLabels = {
+                    first_name: 'First Name', last_name: 'Last Name', email: 'Email', phone: 'Phone',
+                    business_name: 'Business Name', business_type: 'Business Type', website: 'Website',
+                    'services[]': 'Services of Interest', other_service_text: 'Other Service Details',
+                    collaboration_role: 'Your Role/Company', collaboration_website: 'Portfolio/Website', collaboration_description: 'Project Description'
+                };
+
+                const groupedData = {};
+                for (const [key, value] of formData.entries()) {
+                    if (!value || ['access_key', 'subject', 'from_name', 'inquiry_type'].includes(key)) continue;
+                    
+                    if (key.endsWith('[]')) {
+                        const cleanKey = key.slice(0, -2);
+                        if (!groupedData[cleanKey]) groupedData[cleanKey] = [];
+                        if (value === 'Other' && formData.get('other_service_text')) continue;
+                        groupedData[cleanKey].push(value);
+                    } else {
+                        groupedData[key] = value;
+                    }
+                }
+                if (groupedData['services[]'] && formData.get('other_service_text')) {
+                    groupedData['services[]'].push(`Other: ${formData.get('other_service_text')}`);
+                }
+                delete groupedData.other_service_text;
+
+                for (const key in groupedData) {
+                    const label = fieldLabels[key] || key;
+                    let val = Array.isArray(groupedData[key]) ? groupedData[key].join(', ') : groupedData[key];
+                    
+                    const summaryHTML = `
+                        <div class="flex justify-between items-start">
+                            <p class="text-sm font-medium text-gray-400">${label}:</p>
+                            <p class="text-sm text-gray-100 text-right font-semibold break-words ml-4">${val}</p>
+                        </div>`;
+                    summaryContainer.innerHTML += summaryHTML;
+                }
+            }
+        }
+
+        // --- Initial Step Logic ---
+        initialContinueBtn.addEventListener('click', () => {
+            const selectedReason = document.querySelector('input[name="contact_reason"]:checked');
+            if (selectedReason) {
+                initialStep.classList.add('hidden');
+                initialError.classList.add('hidden');
+                if (selectedReason.value === 'services') {
+                    servicesFormWrapper.classList.remove('hidden');
+                    new MultiStepForm(servicesFormWrapper);
+                } else {
+                    collaborationFormWrapper.classList.remove('hidden');
+                    new MultiStepForm(collaborationFormWrapper);
+                }
+            } else {
+                initialError.classList.remove('hidden');
+            }
+        });
+    });
+    </script>
+</body>
+</html>
